@@ -1,0 +1,189 @@
+/* ─── Container ────────────────────────────────────────────────────── */
+
+.mmm-ntfy-container {
+    position: fixed;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none; /* let clicks pass through empty space */
+    max-width: 360px;
+    width: 360px;
+}
+
+/* Position variants */
+.mmm-ntfy-pos-top-right    { top: 30px; right: 30px; align-items: flex-end; }
+.mmm-ntfy-pos-top-left     { top: 30px; left: 30px;  align-items: flex-start; }
+.mmm-ntfy-pos-bottom-right { bottom: 30px; right: 30px; align-items: flex-end;   flex-direction: column-reverse; }
+.mmm-ntfy-pos-bottom-left  { bottom: 30px; left: 30px;  align-items: flex-start; flex-direction: column-reverse; }
+.mmm-ntfy-pos-top-center    { top: 30px; left: 50%; transform: translateX(-50%); align-items: center; }
+.mmm-ntfy-pos-bottom-center { bottom: 30px; left: 50%; transform: translateX(-50%); align-items: center; flex-direction: column-reverse; }
+
+/* ─── Popup card ────────────────────────────────────────────────────── */
+
+.mmm-ntfy-popup {
+    pointer-events: all;
+    width: 360px;
+    background: rgba(15, 15, 20, 0.92);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.6),
+        0 2px 8px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    border-left: 4px solid #888;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    /* Start hidden — off-screen to the right */
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Slide in */
+.mmm-ntfy-popup.mmm-ntfy-popup-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Fade out */
+.mmm-ntfy-popup.mmm-ntfy-popup-hiding {
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Left-side positions slide from the left */
+.mmm-ntfy-pos-top-left    .mmm-ntfy-popup,
+.mmm-ntfy-pos-bottom-left .mmm-ntfy-popup {
+    transform: translateX(-30px);
+}
+.mmm-ntfy-pos-top-left    .mmm-ntfy-popup.mmm-ntfy-popup-visible,
+.mmm-ntfy-pos-bottom-left .mmm-ntfy-popup.mmm-ntfy-popup-visible {
+    transform: translateX(0);
+}
+.mmm-ntfy-pos-top-left    .mmm-ntfy-popup.mmm-ntfy-popup-hiding,
+.mmm-ntfy-pos-bottom-left .mmm-ntfy-popup.mmm-ntfy-popup-hiding {
+    transform: translateX(-20px);
+}
+
+/* Center positions fade and slide from top/bottom */
+.mmm-ntfy-pos-top-center .mmm-ntfy-popup {
+    transform: translateY(-20px);
+}
+.mmm-ntfy-pos-top-center .mmm-ntfy-popup.mmm-ntfy-popup-visible {
+    transform: translateY(0);
+}
+.mmm-ntfy-pos-bottom-center .mmm-ntfy-popup {
+    transform: translateY(20px);
+}
+.mmm-ntfy-pos-bottom-center .mmm-ntfy-popup.mmm-ntfy-popup-visible {
+    transform: translateY(0);
+}
+
+/* ─── Priority border colours ───────────────────────────────────────── */
+.mmm-ntfy-priority-5 { border-left-color: #f44336; }
+.mmm-ntfy-priority-4 { border-left-color: #ff9800; }
+.mmm-ntfy-priority-3 { border-left-color: #ffc107; }
+.mmm-ntfy-priority-2 { border-left-color: #4caf50; }
+.mmm-ntfy-priority-1 { border-left-color: #2196f3; }
+
+/* ─── Progress bar ──────────────────────────────────────────────────── */
+
+.mmm-ntfy-progress {
+    height: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    width: 100%;
+}
+
+.mmm-ntfy-progress-fill {
+    height: 100%;
+    background: rgba(255, 255, 255, 0.35);
+    width: 100%;
+    transform-origin: left center;
+    animation: ntfy-progress linear forwards;
+}
+
+@keyframes ntfy-progress {
+    from { transform: scaleX(1); }
+    to   { transform: scaleX(0); }
+}
+
+/* ─── Header row ────────────────────────────────────────────────────── */
+
+.mmm-ntfy-popup-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px 8px;
+}
+
+.mmm-ntfy-popup-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.mmm-ntfy-popup-title {
+    font-family: "Roboto Condensed", "Roboto", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.02em;
+}
+
+.mmm-ntfy-popup-meta {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    flex-shrink: 0;
+}
+
+.mmm-ntfy-close {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0 2px;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: color 0.2s;
+}
+
+.mmm-ntfy-close:hover {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ─── Body text ─────────────────────────────────────────────────────── */
+
+.mmm-ntfy-popup-body {
+    font-family: "Roboto", sans-serif;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.78);
+    padding: 0 14px 12px;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+/* ─── Tags ──────────────────────────────────────────────────────────── */
+
+.mmm-ntfy-popup-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 0 14px 12px;
+}
+
+.mmm-ntfy-popup-tag {
+    font-size: 12px;
+    padding: 2px 7px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 0.04em;
+}
