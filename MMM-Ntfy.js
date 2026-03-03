@@ -87,7 +87,6 @@ Module.register("MMM-Ntfy", {
 
         const iconEl = document.createElement("span");
         iconEl.className = "mmm-ntfy-popup-icon";
-        iconEl.textContent = this.priorityIcon(priority);
 
         const titleEl = document.createElement("span");
         titleEl.className = "mmm-ntfy-popup-title";
@@ -175,14 +174,5 @@ Module.register("MMM-Ntfy", {
         setTimeout(() => {
             popup.remove();
         }, this.config.animationDuration);
-    },
-
-    priorityIcon(p) {
-        p = parseInt(p) || 3;
-        if (p >= 5) return "🔴";
-        if (p === 4) return "🟠";
-        if (p === 3) return "🟡";
-        if (p === 2) return "🟢";
-        return "⚪";
     },
 });

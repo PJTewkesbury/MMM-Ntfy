@@ -92,7 +92,7 @@
 /* ─── Progress bar ──────────────────────────────────────────────────── */
 
 .mmm-ntfy-progress {
-    height: 3px;
+    height: 4px;
     background: rgba(255, 255, 255, 0.08);
     width: 100%;
 }
@@ -116,18 +116,27 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 12px 14px 8px;
+    padding: 8px 14px 2px;
 }
 
 .mmm-ntfy-popup-icon {
-    font-size: 16px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #fff;
     flex-shrink: 0;
-    line-height: 1;
 }
+
+/* ─── Priority icon colours ────────────────────────────────────────── */
+.mmm-ntfy-priority-5 .mmm-ntfy-popup-icon { background-color: #f44336; }
+.mmm-ntfy-priority-4 .mmm-ntfy-popup-icon { background-color: #ff9800; }
+.mmm-ntfy-priority-3 .mmm-ntfy-popup-icon { background-color: #ffc107; }
+.mmm-ntfy-priority-2 .mmm-ntfy-popup-icon { background-color: #4caf50; }
+.mmm-ntfy-priority-1 .mmm-ntfy-popup-icon { background-color: #2196f3; }
 
 .mmm-ntfy-popup-title {
     font-family: "Roboto Condensed", "Roboto", sans-serif;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 700;
     color: #fff;
     flex: 1;
@@ -138,7 +147,7 @@
 }
 
 .mmm-ntfy-popup-meta {
-    font-size: 12px;
+    font-size: 11px;
     color: rgba(255, 255, 255, 0.4);
     flex-shrink: 0;
 }
@@ -147,7 +156,7 @@
     background: none;
     border: none;
     color: rgba(255, 255, 255, 0.3);
-    font-size: 13px;
+    font-size: 12px;
     cursor: pointer;
     padding: 0 2px;
     line-height: 1;
@@ -163,10 +172,10 @@
 
 .mmm-ntfy-popup-body {
     font-family: "Roboto", sans-serif;
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.78);
-    padding: 0 14px 12px;
-    line-height: 1.5;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 4px 14px 12px;
+    line-height: 1.4;
     word-break: break-word;
 }
 
