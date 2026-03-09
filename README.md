@@ -20,6 +20,7 @@ No extra npm packages required — uses Node's built-in `https`/`http` modules.
     config: {
         server: "ntfy.rewky.pw",
         topic: "Tewky",
+        token: "tk_...", // optional access token
         useSSL: true,
         notificationTimeout: 10000,
         animationDuration: 400,
@@ -35,6 +36,7 @@ No extra npm packages required — uses Node's built-in `https`/`http` modules.
 |-----------------------|---------------|-------------|
 | `server`              | `ntfy.rewky.pw` | Hostname of your ntfy server (no protocol) |
 | `topic`               | `Tewky`       | Topic to subscribe to |
+| `token`               | `""`          | Optional: Access token for protected topics |
 | `useSSL`              | `true`        | Use HTTPS |
 | `notificationTimeout` | `10000`       | Auto-dismiss after this many ms. `0` = never dismiss |
 | `animationDuration`   | `400`         | Slide-in / fade-out speed in ms |

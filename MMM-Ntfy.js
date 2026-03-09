@@ -2,6 +2,7 @@ Module.register("MMM-Ntfy", {
     defaults: {
         server: "ntfy.rewky.pw",
         topic: "Tewky",
+        token: "",                  // optional ntfy access token
         useSSL: true,
         notificationTimeout: 10000, // ms before popup disappears, 0 = stay forever
         animationDuration: 400,     // ms for slide-in / fade-out animation
@@ -20,6 +21,7 @@ Module.register("MMM-Ntfy", {
         this.sendSocketNotification("NTFY_CONNECT", {
             server: this.config.server,
             topic: this.config.topic,
+            token: this.config.token,
             useSSL: this.config.useSSL,
         });
     },

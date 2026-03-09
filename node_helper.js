@@ -14,7 +14,7 @@ module.exports = NodeHelper.create({
         }
     },
 
-    connectToNtfy({ server, topic, useSSL }) {
+    connectToNtfy({ server, topic, token, useSSL }) {
         if (this.sseRequest) {
             this.sseRequest.destroy();
             this.sseRequest = null;
@@ -42,6 +42,10 @@ module.exports = NodeHelper.create({
                 "Accept": "text/event-stream",
                 "Cache-Control": "no-cache",
             };
+
+            if (token) {
+                headers["Authorization"] = `Bearer ${token}`;
+            }
 
             if (lastEventId) {
                 headers["Last-Event-ID"] = lastEventId;
@@ -148,7 +152,11 @@ module.exports = NodeHelper.create({
 
         const fetchMissed = () => {
             console.log(`[MMM-Ntfy] Fetching missed messages from last 12h...`);
-            lib.get(pollUrl, (res) => {
+            const headers = {};
+            if (token) {
+                headers["Authorization"] = `Bearer ${token}`;
+            }
+            lib.get(pollUrl, { headers }, (res) => {
                 let data = "";
                 res.on("data", (chunk) => data += chunk);
                 res.on("end", () => {
